@@ -1,32 +1,33 @@
 [![Alberto · APG-Lab · Systems, Security & Automation](apg-lab.svg)](https://apglab.es/)
 
-**[Visita APG-Lab ↗](https://apglab.es/)** · [English](#english)
+**[Visita mi web ↗](https://apglab.es/)** · [English](#english)
 
-## Hola, soy Alberto 👋
+## Hola, soy Alberto
 
-Cada mañana empiezo el día leyendo la auditoría de mi servidor. Una de esas mañanas me llamó la atención que una IP reincidente solo hubiera estado bloqueada una hora. Según mi configuración, le correspondían 24.
+Me dedico a la administración de sistemas informáticos. Me interesa especialmente cómo mantener los servicios disponibles, protegerlos y automatizar las tareas que se repiten a diario.
 
-Esa pregunta me llevó de los registros de Apache a la base de datos de Fail2Ban y, finalmente, a su código fuente. Aislé el comportamiento en una prueba local y compartí los resultados con el mantenedor del proyecto.
+Monté **APG-Lab** en casa para poner en práctica lo que aprendía en el ciclo de Administración de Sistemas Informáticos en Red (ASIR). Hoy es la base de mi proyecto de fin de ciclo y el lugar desde el que gestiono mi propia web y mi servidor de correo.
 
-Así trabajo en **APG-Lab**, el laboratorio que monté en casa y que se ha convertido en mi proyecto de fin de ciclo de Administración de Sistemas Informáticos en Red (ASIR).
+### Qué hago en APG-Lab
 
-### Qué construyo en el laboratorio
+- **Superviso el servidor.** Desarrollé una herramienta en Python que revisa la actividad de los servicios y reúne en un informe diario los avisos que requieren atención.
+- **Protejo la web.** Analizo los intentos de acceso sospechosos y pruebo nuevas reglas de bloqueo con ejemplos de tráfico legítimo y malicioso antes de activarlas.
+- **Automatizo la gestión de la red.** Cuando mi proveedor cambia la dirección de internet del servidor, un proceso actualiza los registros de mi dominio para que la web y el correo sigan siendo accesibles.
 
-| Proyecto | Qué hago |
-| --- | --- |
-| **Auditoría diaria** | Desarrollo en Python una herramienta que cruza registros de servicios, alertas y bloqueos. Uso pruebas de regresión para comprobar cada cambio. |
-| **Defensa web** | Diseño filtros para Fail2Ban y los pruebo con peticiones sospechosas y tráfico legítimo antes de activarlos. |
-| **Redes y disponibilidad** | Separo redes con MikroTik y automatizo la actualización del DNS en Cloudflare cuando cambia mi IP pública. |
+### Una investigación a partir de la auditoría diaria
 
-### Una mejora que pude medir
+En uno de los informes vi que un bloqueo había durado **una hora en lugar de las 24 previstas**. Revisé los registros y el código de Fail2Ban, la herramienta que uso para bloquear accesos sospechosos. Conseguí reproducir el comportamiento en una prueba aislada y compartí los resultados con el mantenedor, que desarrolló una corrección.
 
-Al probar dos reglas nuevas sobre los mismos **1.499 registros de Apache**, el filtro pasó de 4 a 49 coincidencias. Revisé las 45 adicionales y comprobé que ninguna de las 8 peticiones legítimas de control activara el filtro.
+### Cómo compruebo si una mejora funciona
+
+En otra prueba, comparé dos versiones de un filtro de seguridad con las mismas **1.499 solicitudes web**. Al añadir dos reglas, el filtro pasó de señalar 4 solicitudes a señalar 49. Revisé los 45 casos adicionales y comprobé que ninguna de las 8 solicitudes legítimas de control activara el filtro.
 
 ## English
 
-I’m Alberto. I built **[APG-Lab](https://apglab.es/)** at home as part of my final project in network and systems administration. I run Debian services, segment networks with MikroTik and write Python tools to review security events.
+I’m Alberto, a systems administrator interested in keeping services available, protecting them and automating everyday tasks.
 
-One morning, my daily audit showed a repeat offender had been banned for one hour when I expected 24. I traced the discrepancy through the logs, SQLite records and Fail2Ban source code, isolated the behaviour in a local test and shared my findings with the maintainer.
+I built **[APG-Lab](https://apglab.es/)** at home while studying network and systems administration. It became the basis of my final project. I host my website and email there, build monitoring tools in Python and automate DNS updates when my public IP address changes.
 
-I also test web filters against historical traffic before deployment. In one comparison, two new rules increased matches from 4 to 49 across the same 1,499 Apache log entries. None of the eight benign control requests triggered the filter.
+**Working with Fail2Ban.** A daily report showed that a block had lasted one hour instead of the expected 24. I reviewed the logs and source code, reproduced the behaviour in an isolated test and shared my findings with the maintainer, who developed a fix.
 
+**Testing web security rules.** In a separate test, I compared two versions of a filter against the same 1,499 web requests. Two new rules increased the number of flagged requests from 4 to 49. I reviewed the 45 additional matches and verified that none of the eight legitimate control requests triggered the filter.
